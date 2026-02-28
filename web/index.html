@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dot-qr — Pixel-Perfect QR Art</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>dot-qr</h1>
+    <p class="subtitle">Pixel-Perfect QR Art Generator</p>
+
+    <div id="error-banner" class="error hidden"></div>
+
+    <label for="url-input">URL</label>
+    <input id="url-input" type="text" placeholder="https://example.com" value="https://example.com">
+
+    <div class="controls">
+      <div>
+        <label for="version-select">Version</label>
+        <select id="version-select">
+          <option value="1">1 (21×21)</option>
+          <option value="2">2 (25×25)</option>
+          <option value="3" selected>3 (29×29)</option>
+          <option value="4">4 (33×33)</option>
+          <option value="5">5 (37×37)</option>
+          <option value="6">6 (41×41)</option>
+          <option value="7">7 (45×45)</option>
+          <option value="8">8 (49×49)</option>
+        </select>
+      </div>
+      <div>
+        <label for="mask-select">Mask</label>
+        <select id="mask-select">
+          <option value="-1" selected>Auto</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+        </select>
+      </div>
+      <div>
+        <label for="rotation-select">Rotation</label>
+        <select id="rotation-select">
+          <option value="0" selected>0°</option>
+          <option value="1">90°</option>
+          <option value="2">180°</option>
+          <option value="3">270°</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="matrix-input">Target Matrix</label>
+    <textarea id="matrix-input" rows="12" placeholder="0 0 0 0 0 0 0
+0 0 1 1 1 0 0
+0 1 0 0 0 1 0
+0 1 0 0 0 1 0
+0 1 0 0 0 1 0
+0 0 1 1 1 0 0
+0 0 0 0 0 0 0"></textarea>
+
+    <button id="generate-btn" disabled>Loading WASM...</button>
+
+    <div class="output-row">
+      <div class="output-box">
+        <h2>QR Code</h2>
+        <div id="qr-output"></div>
+      </div>
+      <div class="output-box">
+        <h2>Control Map</h2>
+        <div id="control-output"></div>
+      </div>
+    </div>
+
+    <p id="stats-text"></p>
+
+    <button id="download-btn" class="hidden">Download SVG</button>
+  </main>
+
+  <script src="wasm_exec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
